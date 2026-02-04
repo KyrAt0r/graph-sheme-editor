@@ -1,73 +1,192 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
+# Graph Scheme Editor
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Визуальный редактор логических выражений в виде графа на базе **React + React Flow**  
+с возможностью двустороннего преобразования:
 
-## React Compiler
+- ✏️ **выражение → граф**
+- 🔁 **граф → выражение**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Проект предназначен для работы с логикой вида:
 
-## Expanding the ESLint configuration
+```text
+  if ((A && B) || !C) elsif (D && (E || F))
+````
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+и её визуального редактирования через ноды и связи.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## ✨ Возможности
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+* Визуальный редактор логики (AND / OR / NOT / IF / ELSIF)
+* Поддержка ветвлений `if / elsif / else`
+* Автоматическая генерация графа из выражения
+* Обратная генерация выражения из графа
+* Проверка корректности связей между нодами
+* Импорт / экспорт схемы в JSON
+* Горизонтальная компоновка графа
+* Цветные стрелки для разных типов связей
+* Валидация ручных соединений
+* Уведомления об ошибках через toast
+
+---
+
+## 🧠 Поддерживаемые операторы
+
+### Логические
+
+* `AND` → `&&`
+* `OR` → `||`
+* `NOT` → `!`
+
+### Условные
+
+* `IF`
+* `ELSIF`
+* `ELSE`
+
+---
+
+## 🧩 Технологии
+
+* **React 19**
+* **TypeScript**
+* **@xyflow/react (React Flow v12)**
+* **jsep** — парсинг логических выражений
+* **Vite**
+* **ESLint (antfu config)**
+* **Stylelint**
+* **Prettier** (для md / json)
+* **Husky + lint-staged**
+* **Sonner** — toast-уведомления
+
+---
+
+## 🚀 Запуск проекта
+
+### Установка зависимостей
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Запуск в режиме разработки
 
-```js
-// eslint.config.js
-import reactDom from 'eslint-plugin-react-dom';
-import reactX from 'eslint-plugin-react-x';
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+npm run dev
 ```
+
+### Сборка
+
+```bash
+npm run build
+```
+
+### Preview сборки
+
+```bash
+npm run preview
+```
+
+---
+
+## 🧹 Линтинг
+
+### TypeScript / React
+
+```bash
+npm run lint
+npm run lint:fix
+```
+
+### CSS / CSS Modules
+
+```bash
+npm run lint:css
+npm run lint:css:fix
+```
+
+---
+
+## 🧷 Pre-commit хуки
+
+Перед каждым коммитом автоматически запускается:
+
+* ESLint для TS/JS
+* Stylelint для CSS
+* Prettier для md/json
+
+```bash
+git commit -m "your message"
+```
+
+---
+
+## 📦 Импорт / экспорт схем
+
+Схема хранится в формате JSON:
+
+```json
+{
+  "version": "1.0",
+  "nodes": [],
+  "edges": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  }
+}
+```
+
+Можно:
+
+* экспортировать текущий граф
+* импортировать ранее сохранённую схему
+
+---
+
+## ⚠️ Валидация связей
+
+Редактор проверяет:
+
+* не более **одного соединения на handle**
+* корректные связи между:
+
+    * `if → elsif`
+    * `false → else`
+    * бинарные операторы (`and / or`) — строго два входа
+    * `not` — строго один вход
+
+Ошибки отображаются через toast.
+
+---
+
+## 🗂 Архитектура проекта (плоская)
+
+Проект построен в плоской структуре: UI-компоненты, утилиты и типы разнесены по верхнеуровневым папкам, 
+без feature-sliced слоёв.
+
+### Принципы
+
+components/ — UI-слой: панели, тулбар, ноды React Flow и их CSS Modules.
+
+shared/types/ — все типы проекта в одном месте (узлы, данные, экспорт/импорт, служебные типы).
+
+shared/ui/ — небольшие UI-хелперы (например, типизация CSS vars).
+
+utils/ — прикладная логика без UI:
+
+генерация схемы из выражения
+
+генерация выражения из схемы
+
+импорт/экспорт JSON
+
+views/logicEditor/ — экран редактора: сборка всех частей вместе (React Flow, тулбар, импорт/экспорт, обработчики).
+
+Такой подход позволяет держать проект простым: UI живёт отдельно, чистая логика отдельно, типы централизованы.
+
+---
