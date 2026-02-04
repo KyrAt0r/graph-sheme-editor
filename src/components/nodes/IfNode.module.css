@@ -1,0 +1,38 @@
+.node {
+  position: relative;
+  padding: 14px 18px;
+  min-width: 120px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-op-if);
+  background: var(--color-bg);
+  color: var(--color-text);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.title {
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.inCondition,
+.outTrue,
+.outFalse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.inCondition {
+  top: 50%;
+}
+
+.outTrue {
+  top: 30%;
+}
+
+.outFalse {
+  top: 70%;
+}

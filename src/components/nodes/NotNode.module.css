@@ -1,0 +1,26 @@
+.node {
+  position: relative;
+  padding: 12px 16px;
+  min-width: 110px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-op-not);
+  background: var(--color-bg);
+  color: var(--color-text);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.title {
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.in,
+.out {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  top: 50%;
+}

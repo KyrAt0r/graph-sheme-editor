@@ -1,0 +1,46 @@
+@import url('modern-normalize/modern-normalize.css');
+
+:root {
+  /* ===== Base colors ===== */
+  --color-bg: #fff;
+  --color-bg-muted: #f9fafb;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  --color-border: rgb(17 24 39 / 0.12);
+  --color-border-strong: rgb(17 24 39 / 0.18);
+
+  /* ===== Shadows ===== */
+  --shadow-sm: 0 2px 8px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 8px 28px rgb(0 0 0 / 0.1);
+
+  /* ===== Focus ===== */
+  --color-focus: rgb(59 130 246 / 0.6);
+  --color-focus-ring: rgb(59 130 246 / 0.15);
+
+  /* ===== Primary action ===== */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-text: #fff;
+
+  /* ===== Operator colors ===== */
+  --color-op-if: #22c55e;
+  --color-op-logic: #3b82f6;
+  --color-op-or: #f59e0b;
+  --color-op-not: #8b5cf6;
+  --color-op-input: #111827;
+
+  /* ===== Radius ===== */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 5px;
+
+  /* ===== Typography ===== */
+  --font-mono:
+    ui-monospace, sfmono-regular, menlo, monaco, consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  /* ===== Edge colors ===== */
+  --color-edge-default: #64748b; /* slate-500 */
+  --color-edge-condition: #2563eb; /* blue-600 */
+  --color-edge-true: #16a34a; /* green-600 */
+  --color-edge-false: #dc2626; /* red-600 */
+}
